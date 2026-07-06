@@ -49,7 +49,7 @@ const Products = () => {
   };
 
   return (
-    <div className="flex flex-col gap-10 animate-fade-in">
+    <div className="flex flex-col gap-10 animate-slide-up">
       <div className="text-center">
         <h1 className="text-3xl font-heading font-bold text-text-main mb-2">Explore Striker Gear</h1>
         <p className="text-text-muted text-sm max-w-md mx-auto">Enhance your setup with our premium acoustics and gaming peripherals.</p>
@@ -72,10 +72,10 @@ const Products = () => {
           {categories.map(category => (
             <button
               key={category}
-              className={`px-4 py-2 rounded-full border text-xs font-semibold transition-all duration-300 ${
+              className={`px-4 py-2 rounded-full border text-xs font-semibold transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
                 selectedCategory === category 
-                  ? 'bg-brand-primary border-brand-primary text-white shadow-sm' 
-                  : 'border-border-card text-text-muted hover:text-text-main hover:bg-border-card'
+                  ? 'bg-brand-primary border-brand-primary text-white shadow-md hover:shadow-[0_4px_12px_rgba(99,102,241,0.25)]' 
+                  : 'border-border-card text-text-muted hover:text-text-main hover:bg-border-card hover:border-brand-primary/20'
               }`}
               onClick={() => handleCategoryChange(category)}
             >
@@ -107,8 +107,10 @@ const Products = () => {
         </div>
       ) : filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {filteredProducts.map(product => (
-            <ProductCard key={product.id} product={product} />
+          {filteredProducts.map((product, idx) => (
+            <div key={product.id} className={`animate-slide-up stagger-${(idx % 6) + 1}`}>
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       ) : (

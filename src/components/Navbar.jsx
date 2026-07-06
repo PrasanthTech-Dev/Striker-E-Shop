@@ -84,16 +84,16 @@ const Navbar = () => {
             {/* Theme toggle */}
             <button 
               onClick={toggleTheme} 
-              className="text-text-main flex items-center justify-center w-9 h-9 rounded-full border border-border-card bg-transparent hover:bg-border-card transition-all duration-300 hover:-translate-y-0.5" 
+              className="text-text-main flex items-center justify-center w-9 h-9 rounded-full border border-border-card bg-transparent hover:bg-border-card transition-all duration-300 hover:scale-110 active:scale-90 group/theme cursor-pointer" 
               aria-label="Toggle theme"
             >
-              {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+              {theme === 'light' ? <Moon size={18} className="transition-transform duration-500 group-hover/theme:rotate-[360deg]" /> : <Sun size={18} className="transition-transform duration-500 group-hover/theme:rotate-[180deg]" />}
             </button>
 
             {/* Wishlist Link */}
             <Link 
               to="/products" 
-              className="text-text-main flex items-center justify-center w-9 h-9 rounded-full border border-border-card bg-transparent hover:bg-border-card transition-all duration-300 hover:-translate-y-0.5 relative" 
+              className="text-text-main flex items-center justify-center w-9 h-9 rounded-full border border-border-card bg-transparent hover:bg-border-card transition-all duration-300 hover:scale-110 active:scale-90 group/wishlist relative" 
               aria-label="Wishlist"
               onClick={() => {
                 if (wishlist.length === 0) {
@@ -103,9 +103,9 @@ const Navbar = () => {
                 }
               }}
             >
-              <Heart size={18} />
+              <Heart size={18} className="transition-transform duration-300 group-hover/wishlist:scale-110" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-brand-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-brand-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-scale-in">
                   {wishlist.length}
                 </span>
               )}
@@ -114,12 +114,12 @@ const Navbar = () => {
             {/* Cart Icon Toggle */}
             <button 
               onClick={() => setIsCartOpen(true)}
-              className="text-text-main flex items-center justify-center w-9 h-9 rounded-full border border-border-card bg-transparent hover:bg-border-card transition-all duration-300 hover:-translate-y-0.5 relative"
+              className="text-text-main flex items-center justify-center w-9 h-9 rounded-full border border-border-card bg-transparent hover:bg-border-card transition-all duration-300 hover:scale-110 active:scale-90 group/cart relative cursor-pointer"
               aria-label="Open cart"
             >
-              <ShoppingCart size={18} />
+              <ShoppingCart size={18} className="transition-transform duration-300 group-hover/cart:scale-110 group-hover/cart:-rotate-6" />
               {cartItemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-brand-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-brand-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-scale-in">
                   {cartItemCount}
                 </span>
               )}
@@ -128,7 +128,7 @@ const Navbar = () => {
             {/* Auth Button (Desktop Only) */}
             <Link 
               to="/login" 
-              className="hidden md:block bg-brand-primary hover:bg-brand-primary-hover text-white px-5 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-sm"
+              className="hidden md:block bg-brand-primary hover:bg-brand-primary-hover text-white px-5 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm hover:shadow-[0_4px_12px_rgba(99,102,241,0.35)]"
             >
               Log In
             </Link>
@@ -147,7 +147,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 top-[70px] bg-bg-base/95 backdrop-blur-md z-40 md:hidden flex flex-col p-6 gap-6 transition-all duration-300 animate-fade-in">
+        <div className="fixed inset-0 top-[70px] bg-bg-base/95 backdrop-blur-md z-40 md:hidden flex flex-col p-6 gap-6 transition-all duration-300 animate-slide-in-down">
           <NavLink 
             to="/" 
             onClick={() => setIsMobileMenuOpen(false)}
@@ -199,12 +199,12 @@ const Navbar = () => {
         <div className="fixed inset-0 z-[100] flex justify-end">
           {/* Overlay */}
           <div 
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
             onClick={() => setIsCartOpen(false)}
           ></div>
 
           {/* Drawer Body */}
-          <div className="relative w-full max-w-md bg-bg-card border-l border-border-card h-full flex flex-col shadow-2xl animate-fade-in pointer-events-auto">
+          <div className="relative w-full max-w-md bg-bg-card border-l border-border-card h-full flex flex-col shadow-2xl animate-slide-in-right pointer-events-auto">
             {/* Header */}
             <div className="p-6 border-b border-border-card flex justify-between items-center">
               <h3 className="font-heading font-bold text-lg text-text-main flex items-center gap-2">
@@ -228,7 +228,7 @@ const Navbar = () => {
                   <p className="text-xs text-text-muted max-w-[240px]">Add some of our premium acoustic and peripheral gear to get started.</p>
                   <button 
                     onClick={() => { setIsCartOpen(false); }}
-                    className="mt-2 bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/20 px-5 py-2 rounded-lg font-bold text-xs transition"
+                    className="mt-2 bg-brand-primary/10 text-brand-primary hover:bg-brand-primary hover:text-white px-5 py-2 rounded-lg font-bold text-xs transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                   >
                     Browse Catalog
                   </button>
@@ -252,14 +252,14 @@ const Navbar = () => {
                       <div className="flex items-center gap-2.5 mt-2">
                         <button 
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                          className="w-5 h-5 rounded border border-border-card bg-bg-card hover:bg-border-card flex items-center justify-center text-xs text-text-muted hover:text-text-main"
+                          className="w-5 h-5 rounded border border-border-card bg-bg-card hover:bg-border-card hover:border-brand-primary/30 flex items-center justify-center text-xs text-text-muted hover:text-text-main transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer"
                         >
                           <Minus size={10} />
                         </button>
                         <span className="text-xs text-text-main font-semibold">{item.quantity}</span>
                         <button 
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                          className="w-5 h-5 rounded border border-border-card bg-bg-card hover:bg-border-card flex items-center justify-center text-xs text-text-muted hover:text-text-main"
+                          className="w-5 h-5 rounded border border-border-card bg-bg-card hover:bg-border-card hover:border-brand-primary/30 flex items-center justify-center text-xs text-text-muted hover:text-text-main transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer"
                         >
                           <Plus size={10} />
                         </button>
@@ -270,10 +270,10 @@ const Navbar = () => {
                         removeFromCart(item.id);
                         addToast(`Removed "${item.name}" from cart`, 'info');
                       }}
-                      className="text-text-muted hover:text-red-500 w-8 h-8 rounded border border-transparent hover:border-red-500/10 hover:bg-red-500/5 flex items-center justify-center transition shrink-0"
+                      className="text-text-muted hover:text-red-500 w-8 h-8 rounded border border-transparent hover:border-red-500/10 hover:bg-red-500/5 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-90 shrink-0 group/trash cursor-pointer"
                       aria-label="Remove item"
                     >
-                      <Trash2 size={16} />
+                      <Trash2 size={16} className="transition-transform duration-300 group-hover/trash:rotate-12" />
                     </button>
                   </div>
                 ))
@@ -289,7 +289,7 @@ const Navbar = () => {
                 </div>
                 <button 
                   onClick={handleCheckout}
-                  className="bg-brand-primary hover:bg-brand-primary-hover text-white py-3.5 rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg transition duration-300 hover:shadow-brand-primary/20 w-full"
+                  className="bg-brand-primary hover:bg-brand-primary-hover text-white py-3.5 rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg transition-all duration-300 hover:shadow-brand-primary/30 hover:scale-[1.02] active:scale-[0.98] w-full cursor-pointer"
                 >
                   <CreditCard size={18} /> Checkout Order
                 </button>

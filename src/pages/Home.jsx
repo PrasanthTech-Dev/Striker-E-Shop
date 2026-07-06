@@ -53,7 +53,7 @@ const Home = () => {
   };
 
   return (
-    <div className="flex flex-col gap-20 transition-colors duration-300 animate-fade-in">
+    <div className="flex flex-col gap-20 transition-colors duration-300 animate-slide-up">
       {/* Dynamic Hero Slider Section */}
       <section className="relative bg-bg-card border border-border-card rounded-2xl overflow-hidden shadow-2xl h-[450px] md:h-[500px] flex items-center group">
         
@@ -77,10 +77,10 @@ const Home = () => {
                 {slide.desc}
               </p>
               <div className="flex gap-4 mt-2">
-                <a href="/products" className="bg-brand-primary hover:bg-brand-primary-hover text-white px-6 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md text-sm">
+                <a href="/products" className="bg-brand-primary hover:bg-brand-primary-hover text-white px-6 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold transition-all duration-300 hover:-translate-y-1 hover:scale-105 active:scale-95 shadow-md hover:shadow-[0_8px_24px_rgba(99,102,241,0.4)] text-sm cursor-pointer">
                   Shop Collection
                 </a>
-                <a href="/about" className="border border-border-card text-text-main hover:bg-border-card px-6 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold transition-all duration-300 hover:-translate-y-0.5 text-sm">
+                <a href="/about" className="border border-border-card text-text-main hover:bg-border-card px-6 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold transition-all duration-300 hover:-translate-y-1 hover:scale-105 active:scale-95 text-sm cursor-pointer">
                   Our Story
                 </a>
               </div>
@@ -103,7 +103,7 @@ const Home = () => {
             <button
               key={idx}
               onClick={() => setActiveSlideIdx(idx)}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-350 ${
+              className={`w-2.5 h-2.5 rounded-full transition-all duration-350 hover:scale-125 active:scale-90 cursor-pointer ${
                 activeSlideIdx === idx ? 'bg-brand-primary w-6' : 'bg-text-muted/40 hover:bg-text-muted/70'
               }`}
               aria-label={`Go to slide ${idx + 1}`}
@@ -114,14 +114,14 @@ const Home = () => {
         {/* Carousel Arrow Controls */}
         <button
           onClick={handlePrevSlide}
-          className="absolute left-4 w-10 h-10 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white hover:bg-black/60 transition opacity-0 group-hover:opacity-100 z-20"
+          className="absolute left-4 w-10 h-10 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white hover:bg-black/60 hover:scale-110 active:scale-90 transition opacity-0 group-hover:opacity-100 z-20 cursor-pointer"
           aria-label="Previous slide"
         >
           <ChevronLeft size={20} />
         </button>
         <button
           onClick={handleNextSlide}
-          className="absolute right-4 w-10 h-10 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white hover:bg-black/60 transition opacity-0 group-hover:opacity-100 z-20"
+          className="absolute right-4 w-10 h-10 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white hover:bg-black/60 hover:scale-110 active:scale-90 transition opacity-0 group-hover:opacity-100 z-20 cursor-pointer"
           aria-label="Next slide"
         >
           <ChevronRight size={20} />
@@ -135,15 +135,17 @@ const Home = () => {
           <p className="text-text-muted text-sm">Handpicked selections of our best-selling gear</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {featuredProducts.map((product, idx) => (
+            <div key={product.id} className={`animate-slide-up stagger-${(idx % 3) + 1}`}>
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       </section>
 
       {/* Features Grid */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 pt-16 border-t border-border-card/50">
-        <div className="bg-bg-card border border-border-card rounded-xl p-8 text-center transition-all duration-300 hover:border-brand-primary/20">
+        <div className="bg-bg-card border border-border-card rounded-xl p-8 text-center transition-all duration-300 hover:border-brand-primary/20 animate-slide-up stagger-1">
           <div className="mx-auto w-12 h-12 bg-bg-base border border-border-card rounded-lg flex items-center justify-center mb-5 shadow-sm overflow-hidden p-2">
             <img src={deliveryIcon} alt="Free Shipping" className="w-full h-full object-contain" />
           </div>
@@ -152,7 +154,7 @@ const Home = () => {
             On all orders over ₹999 with instant tracking.
           </p>
         </div>
-        <div className="bg-bg-card border border-border-card rounded-xl p-8 text-center transition-all duration-300 hover:border-brand-primary/20">
+        <div className="bg-bg-card border border-border-card rounded-xl p-8 text-center transition-all duration-300 hover:border-brand-primary/20 animate-slide-up stagger-2">
           <div className="mx-auto w-12 h-12 bg-bg-base border border-border-card rounded-lg flex items-center justify-center mb-5 shadow-sm overflow-hidden p-2">
             <img src={shieldIcon} alt="3-Year Warranty" className="w-full h-full object-contain" />
           </div>
@@ -161,7 +163,7 @@ const Home = () => {
             Guaranteed durability and support on all items.
           </p>
         </div>
-        <div className="bg-bg-card border border-border-card rounded-xl p-8 text-center transition-all duration-300 hover:border-brand-primary/20">
+        <div className="bg-bg-card border border-border-card rounded-xl p-8 text-center transition-all duration-300 hover:border-brand-primary/20 animate-slide-up stagger-3">
           <div className="mx-auto w-12 h-12 bg-bg-base border border-border-card rounded-lg flex items-center justify-center mb-5 shadow-sm overflow-hidden p-2">
             <img src={returnIcon} alt="Easy Returns" className="w-full h-full object-contain" />
           </div>

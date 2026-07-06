@@ -8,6 +8,7 @@ import { ToastProvider } from './context/ToastContext';
 // Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 
 // Pages
 import Home from './pages/Home';
@@ -25,6 +26,7 @@ function App() {
         <CartProvider>
           <WishlistProvider>
             <Router>
+              <ScrollToTop />
               <div className="flex flex-col min-h-screen bg-bg-base text-text-main transition-colors duration-300">
                 <Navbar />
                 <main className="flex-grow max-w-6xl w-full mx-auto px-6 pt-24 pb-10">

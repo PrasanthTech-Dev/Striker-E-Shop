@@ -42,14 +42,14 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center items-center py-10 transition-colors duration-300 animate-fade-in">
+    <div className="flex justify-center items-center py-10 transition-colors duration-300 animate-slide-up">
       <div className="bg-bg-card border border-border-card p-8 md:p-10 rounded-xl w-full max-w-[440px] shadow-lg">
         <h2 className="text-2xl font-bold text-text-main text-center mb-1">Welcome Back</h2>
         <p className="text-text-muted text-center text-sm mb-8">Log in to access your Striker account</p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
           {/* Email field */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 animate-slide-up stagger-1">
             <label htmlFor="email" className="text-xs font-semibold text-text-main">Email</label>
             <div className="relative flex items-center">
               <Mail className="absolute left-3.5 text-text-muted" size={18} />
@@ -74,7 +74,7 @@ const Login = () => {
           </div>
 
           {/* Password field */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 animate-slide-up stagger-2">
             <div className="flex justify-between items-center">
               <label htmlFor="password" className="text-xs font-semibold text-text-main">Password</label>
               <a href="#forgot" className="text-[11px] text-brand-primary hover:underline">Forgot password?</a>
@@ -98,7 +98,7 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 text-text-muted flex items-center justify-center hover:text-text-main transition-colors"
+                className="absolute right-3.5 text-text-muted flex items-center justify-center hover:text-text-main hover:scale-110 active:scale-90 transition-all duration-200 cursor-pointer"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -108,7 +108,7 @@ const Login = () => {
             )}
           </div>
 
-          <button type="submit" className="bg-brand-primary hover:bg-brand-primary-hover text-white py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg shadow-sm mt-2">
+          <button type="submit" className="bg-brand-primary hover:bg-brand-primary-hover text-white py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_8px_20px_-6px_rgba(99,102,241,0.4)] shadow-sm mt-2 animate-slide-up stagger-3 cursor-pointer">
             Log In
           </button>
         </form>

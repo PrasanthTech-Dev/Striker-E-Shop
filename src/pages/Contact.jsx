@@ -22,7 +22,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-12 animate-slide-up">
       <div className="text-center max-w-xl mx-auto">
         <h1 className="text-3xl font-heading font-extrabold text-text-main mb-3">Get in Touch</h1>
         <p className="text-text-muted text-sm">Have questions about our products or need assistance? Reach out to the Striker support team.</p>
@@ -30,7 +30,7 @@ const Contact = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         {/* Contact Info Column */}
-        <div className="md:col-span-5 bg-bg-card border border-border-card p-8 md:p-10 rounded-xl">
+        <div className="md:col-span-5 bg-bg-card border border-border-card p-8 md:p-10 rounded-xl animate-slide-up stagger-1">
           <h2 className="text-xl font-bold text-text-main mb-3">Contact Information</h2>
           <p className="text-text-muted text-sm leading-relaxed mb-10">
             Reach out to us directly or fill in the form and we will get back to you within 24 hours.
@@ -64,10 +64,10 @@ const Contact = () => {
         </div>
 
         {/* Form Column */}
-        <div className="md:col-span-7 bg-bg-card border border-border-card p-8 md:p-10 rounded-xl">
+        <div className="md:col-span-7 bg-bg-card border border-border-card p-8 md:p-10 rounded-xl animate-slide-up stagger-2">
           {submitted ? (
-            <div className="text-center py-10 flex flex-col items-center gap-4">
-              <span className="w-14 h-14 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center text-2xl">
+            <div className="text-center py-10 flex flex-col items-center gap-4 animate-scale-in">
+              <span className="w-14 h-14 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center text-2xl animate-scale-in stagger-1">
                 ✓
               </span>
               <h2 className="text-xl font-bold text-text-main">Message Sent!</h2>
@@ -76,7 +76,7 @@ const Contact = () => {
               </p>
               <button 
                 onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', subject: '', message: '' }); }}
-                className="mt-2 border border-border-card hover:bg-border-card text-text-main px-6 py-2.5 rounded-lg font-semibold transition-all duration-300"
+                className="mt-2 border border-border-card hover:bg-border-card hover:border-brand-primary/20 text-text-main px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
               >
                 Send another message
               </button>
@@ -139,8 +139,8 @@ const Contact = () => {
                 />
               </div>
 
-              <button type="submit" className="bg-brand-primary hover:bg-brand-primary-hover text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-lg shadow-sm mt-2">
-                <Send size={18} /> Send Message
+              <button type="submit" className="bg-brand-primary hover:bg-brand-primary-hover text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_8px_20px_-6px_rgba(99,102,241,0.4)] shadow-sm mt-2 cursor-pointer group/send">
+                <Send size={18} className="transition-transform duration-300 group-hover/send:translate-x-0.5 group-hover/send:-translate-y-0.5" /> Send Message
               </button>
             </form>
           )}

@@ -46,7 +46,7 @@ const ProductDetails = () => {
         <h2 className="text-xl font-bold text-text-main">Product Not Found</h2>
         <button 
           onClick={() => navigate('/products')} 
-          className="bg-brand-primary hover:bg-brand-primary-hover text-white px-6 py-2.5 rounded-lg font-semibold shadow"
+          className="bg-brand-primary hover:bg-brand-primary-hover text-white px-6 py-2.5 rounded-lg font-semibold shadow hover:scale-105 active:scale-95 transition-all duration-300 hover:shadow-[0_4px_12px_rgba(99,102,241,0.3)] cursor-pointer"
         >
           Back to Products
         </button>
@@ -65,12 +65,12 @@ const ProductDetails = () => {
   };
 
   return (
-    <div className="max-w-[1000px] mx-auto py-5 animate-fade-in">
+    <div className="max-w-[1000px] mx-auto py-5 animate-slide-up">
       <button 
         onClick={() => navigate(-1)} 
-        className="flex items-center gap-1.5 text-sm text-text-muted hover:text-text-main mb-6 cursor-pointer"
+        className="flex items-center gap-1.5 text-sm text-text-muted hover:text-text-main mb-6 transition-all duration-300 hover:-translate-x-1 group/back cursor-pointer"
       >
-        <ChevronLeft size={20} /> Back
+        <ChevronLeft size={20} className="transition-transform duration-300 group-hover/back:-translate-x-0.5" /> Back
       </button>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
@@ -78,9 +78,10 @@ const ProductDetails = () => {
         <div className="flex flex-col gap-4">
           <div className="relative bg-bg-card border border-border-card rounded-xl overflow-hidden aspect-square shadow-2xl group transition-all duration-300 hover:scale-[1.01]">
             <img 
+              key={activeImageIdx}
               src={images[activeImageIdx]} 
               alt={`${product.name} preview ${activeImageIdx + 1}`} 
-              className="w-full h-full object-cover transition-opacity duration-300"
+              className="w-full h-full object-cover animate-fade-in"
             />
             
             {/* Slider Navigation Arrows */}
@@ -88,14 +89,14 @@ const ProductDetails = () => {
               <>
                 <button
                   onClick={handlePrevImage}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/10 flex items-center justify-center text-white hover:bg-black/80 transition opacity-0 group-hover:opacity-100"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/10 flex items-center justify-center text-white hover:bg-black/80 hover:scale-110 active:scale-90 transition opacity-0 group-hover:opacity-100 cursor-pointer"
                   aria-label="Previous image"
                 >
                   <ChevronLeft size={18} />
                 </button>
                 <button
                   onClick={handleNextImage}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/10 flex items-center justify-center text-white hover:bg-black/80 transition opacity-0 group-hover:opacity-100"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/10 flex items-center justify-center text-white hover:bg-black/80 hover:scale-110 active:scale-90 transition opacity-0 group-hover:opacity-100 cursor-pointer"
                   aria-label="Next image"
                 >
                   <ChevronRight size={18} />
@@ -111,8 +112,8 @@ const ProductDetails = () => {
                 <button
                   key={idx}
                   onClick={() => setActiveImageIdx(idx)}
-                  className={`w-16 h-16 rounded-lg overflow-hidden border-2 bg-bg-card transition ${
-                    activeImageIdx === idx ? 'border-brand-primary' : 'border-border-card opacity-60 hover:opacity-100'
+                  className={`w-16 h-16 rounded-lg overflow-hidden border-2 bg-bg-card transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
+                    activeImageIdx === idx ? 'border-brand-primary' : 'border-border-card opacity-60 hover:opacity-100 hover:border-brand-primary/40'
                   }`}
                 >
                   <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
@@ -149,16 +150,16 @@ const ProductDetails = () => {
           <div className="w-full border-b border-border-card mb-6 flex gap-6 text-sm">
             <button
               onClick={() => setActiveTab('description')}
-              className={`pb-3 font-semibold transition ${
-                activeTab === 'description' ? 'border-b-2 border-brand-primary text-brand-primary' : 'text-text-muted hover:text-text-main'
+              className={`pb-3 font-semibold transition-all duration-300 hover:text-text-main hover:scale-105 active:scale-95 cursor-pointer ${
+                activeTab === 'description' ? 'border-b-2 border-brand-primary text-brand-primary' : 'text-text-muted'
               }`}
             >
               Description
             </button>
             <button
               onClick={() => setActiveTab('specs')}
-              className={`pb-3 font-semibold transition ${
-                activeTab === 'specs' ? 'border-b-2 border-brand-primary text-brand-primary' : 'text-text-muted hover:text-text-main'
+              className={`pb-3 font-semibold transition-all duration-300 hover:text-text-main hover:scale-105 active:scale-95 cursor-pointer ${
+                activeTab === 'specs' ? 'border-b-2 border-brand-primary text-brand-primary' : 'text-text-muted'
               }`}
             >
               Specifications
@@ -167,9 +168,9 @@ const ProductDetails = () => {
 
           <div className="w-full min-h-[120px] mb-8">
             {activeTab === 'description' ? (
-              <p className="text-text-muted text-sm leading-relaxed">{product.description}</p>
+              <p key="desc" className="text-text-muted text-sm leading-relaxed animate-fade-in">{product.description}</p>
             ) : (
-              <div className="border border-border-card rounded-lg overflow-hidden text-sm bg-bg-card/50">
+              <div key="specs" className="border border-border-card rounded-lg overflow-hidden text-sm bg-bg-card/50 animate-fade-in">
                 {Object.entries(product.specs || {}).map(([key, value]) => (
                   <div key={key} className="grid grid-cols-2 p-3 border-b border-border-card/50 last:border-0">
                     <span className="text-text-muted font-medium">{key}</span>
@@ -185,14 +186,14 @@ const ProductDetails = () => {
             <div className="flex items-center border border-border-card rounded-lg bg-bg-card overflow-hidden">
               <button 
                 onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                className="w-10 h-11 text-lg flex items-center justify-center text-text-main hover:bg-border-card transition-colors"
+                className="w-10 h-11 text-lg flex items-center justify-center text-text-main hover:bg-border-card transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer"
               >
                 -
               </button>
               <span className="px-4 font-semibold text-text-main">{quantity}</span>
               <button 
                 onClick={() => setQuantity(q => q + 1)}
-                className="w-10 h-11 text-lg flex items-center justify-center text-text-main hover:bg-border-card transition-colors"
+                className="w-10 h-11 text-lg flex items-center justify-center text-text-main hover:bg-border-card transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer"
               >
                 +
               </button>
@@ -203,7 +204,7 @@ const ProductDetails = () => {
                 addToCart(product, quantity);
                 addToast(`Added ${quantity}x "${product.name}" to cart`, 'success');
               }} 
-              className="flex-grow bg-brand-primary hover:bg-brand-primary-hover text-white h-11 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-lg shadow-sm"
+              className="flex-grow bg-brand-primary hover:bg-brand-primary-hover text-white h-11 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_4px_16px_rgba(99,102,241,0.35)] shadow-sm cursor-pointer"
             >
               <ShoppingBag size={20} /> Add to Cart
             </button>
@@ -218,11 +219,11 @@ const ProductDetails = () => {
                   'success'
                 );
               }} 
-              className={`w-11 h-11 rounded-lg border border-border-card flex items-center justify-center text-text-main transition-all duration-300 hover:bg-border-card ${
+              className={`w-11 h-11 rounded-lg border border-border-card flex items-center justify-center text-text-main transition-all duration-300 hover:scale-110 active:scale-90 hover:bg-border-card cursor-pointer ${
                 isFavorite ? 'border-red-500/20 bg-red-500/5 text-red-500' : ''
               }`}
             >
-              <Heart size={20} fill={isFavorite ? 'var(--danger-color, #ef4444)' : 'none'} />
+              <Heart size={20} fill={isFavorite ? 'var(--danger-color, #ef4444)' : 'none'} className={isFavorite ? 'animate-heart-bounce' : 'transition-transform duration-300'} />
             </button>
           </div>
 

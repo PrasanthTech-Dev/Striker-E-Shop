@@ -92,14 +92,14 @@ const SignUp = () => {
   const pwStrength = getPasswordStrength();
 
   return (
-    <div className="flex justify-center items-center py-10 transition-colors duration-300 animate-fade-in">
+    <div className="flex justify-center items-center py-10 transition-colors duration-300 animate-slide-up">
       <div className="bg-bg-card border border-border-card p-8 md:p-10 rounded-xl w-full max-w-[440px] shadow-lg">
         <h2 className="text-2xl font-bold text-text-main text-center mb-1">Create Account</h2>
         <p className="text-text-muted text-center text-sm mb-8">Join Striker to get exclusive updates and premium features</p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           {/* Full Name field */}
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 animate-slide-up stagger-1">
             <label htmlFor="name" className="text-xs font-semibold text-text-main">Full Name</label>
             <div className="relative flex items-center">
               <User className="absolute left-3.5 text-text-muted" size={18} />
@@ -122,7 +122,7 @@ const SignUp = () => {
           </div>
 
           {/* Email Address field */}
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 animate-slide-up stagger-2">
             <label htmlFor="email" className="text-xs font-semibold text-text-main">Email Address</label>
             <div className="relative flex items-center">
               <Mail className="absolute left-3.5 text-text-muted" size={18} />
@@ -145,7 +145,7 @@ const SignUp = () => {
           </div>
 
           {/* Password field */}
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 animate-slide-up stagger-3">
             <div className="flex justify-between items-center">
               <label htmlFor="password" className="text-xs font-semibold text-text-main">Password</label>
               {pwStrength.text && (
@@ -175,7 +175,7 @@ const SignUp = () => {
           </div>
 
           {/* Confirm Password field */}
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 animate-slide-up stagger-4">
             <label htmlFor="confirmPassword" className="text-xs font-semibold text-text-main">Confirm Password</label>
             <div className="relative flex items-center">
               <Lock className="absolute left-3.5 text-text-muted" size={18} />
@@ -198,7 +198,7 @@ const SignUp = () => {
           </div>
 
           {/* Terms checkbox field */}
-          <div className="flex flex-col gap-1 mt-2">
+          <div className="flex flex-col gap-1 mt-2 animate-slide-up stagger-5">
             <div className="flex items-start gap-2.5 text-xs text-text-muted">
               <input
                 type="checkbox"
@@ -217,7 +217,7 @@ const SignUp = () => {
             )}
           </div>
 
-          <button type="submit" className="bg-brand-primary hover:bg-brand-primary-hover text-white py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg shadow-sm mt-3">
+          <button type="submit" className="bg-brand-primary hover:bg-brand-primary-hover text-white py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_8px_20px_-6px_rgba(99,102,241,0.4)] shadow-sm mt-3 animate-slide-up stagger-6 cursor-pointer">
             Sign Up
           </button>
         </form>
